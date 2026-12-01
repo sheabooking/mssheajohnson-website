@@ -283,7 +283,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
       <div class="phq-buy">
         <span class="phq-price">$79<small> one time</small></span>
         <a class="phq-btn" href="/setup-guide">See the setup guide</a>
-        <a class="phq-link" href="#ways">Prefer help setting it up?</a>
+        <a class="phq-link" href="#ways">Rather I set it up for you?</a>
       </div>
       <p class="phq-fine">Instant download. Needs a Mac (macOS 13 or newer) and a paid Claude plan.</p>
     </div>
@@ -340,9 +340,9 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
     </figure>
     <div>
       <div class="phq-head">
-        <p class="phq-kicker">Done with you</p>
-        <h2 id="ways-title" class="phq-display">Let's set it up together.</h2>
-        <p class="body">Pick the help you want and tell me about your business. I'll send your quote.</p>
+        <p class="phq-kicker">Done for you</p>
+        <h2 id="ways-title" class="phq-display">I'll set it up for you.</h2>
+        <p class="body">Your assistant comes ready to go on its own Mac mini. Tell me about your business and I'll send your quote.</p>
       </div>
       <div class="phq-opts">
         <div class="phq-opt">
@@ -353,14 +353,30 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
           <a class="phq-link go" href="#quote" data-pick="remote">Request a Remote Install</a>
         </div>
         <div class="phq-opt">
-          <span class="tag">Built around your business</span>
-          <h3>Custom setup</h3>
+          <span class="tag">Ready when it arrives</span>
+          <h3>Mac mini Server Setup</h3>
           <span class="phq-price">Quoted<small> for you</small></span>
           <ul class="phq-dash"><li>Trained on your services, tone and rules</li><li>Safety settings set up and checked</li><li>30 days of bug fixes after setup</li></ul>
-          <a class="phq-link go" href="#quote" data-pick="build">Get your custom quote</a>
+          <a class="phq-link go" href="#quote" data-pick="macmini">Get your Mac mini quote</a>
         </div>
       </div>
-      <p class="after">Your AI plan and any app upgrades are paid to those companies. Works best on a Mac. On Windows? Ask me.</p>
+      <p class="after">You buy the Mac mini and use your own monitor, keyboard and mouse.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="phq-sec" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="phq-head">
+      <p class="phq-kicker">How it works</p>
+      <h2 id="how-title" class="phq-display">From order to ready.</h2>
+    </div>
+    <div class="phq-inside">
+      <div><h3>1. You book your setup.</h3><p>You pay the setup fee and sign a short agreement. There are no refunds on the setup service.</p></div>
+      <div><h3>2. You order your Mac mini.</h3><p>You order it from Best Buy and ship it to me. The computer and the receipt are yours, so any return is between you and Best Buy, under their return policy.</p></div>
+      <div><h3>3. I set it up at my studio.</h3><p>I build your AI assistant on your Mac mini, around your business.</p></div>
+      <div><h3>4. We hop on a short video call.</h3><p>About 20 minutes. You create your own accounts and passwords. I never keep them.</p></div>
+      <div><h3>5. I ship it back to you.</h3><p>Plug in your monitor, keyboard and mouse, and your assistant is ready.</p></div>
     </div>
   </div>
 </section>
@@ -384,7 +400,8 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
       <input type="hidden" name="Ad medium" data-utm="utm_medium" disabled>
       <input type="hidden" name="Ad campaign" data-utm="utm_campaign" disabled>
       <input type="hidden" name="Ad name" data-utm="utm_content" disabled>
-      <input type="hidden" name="Computer" id="q-computer-all" value="">
+      <input type="hidden" name="Tasks to hand off" id="q-tasks-all" value="">
+      <input type="hidden" name="Apps used" id="q-apps-all" value="">
       <input type="hidden" name="Package" id="ba-package-out" value="">
       <input type="hidden" name="Skills picked" id="ba-skills-out" value="">
       <input class="honey" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -396,7 +413,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
         <legend class="sr">Pick a plan</legend>
         <label class="ba-pack"><input type="radio" name="ba-pack" value="remote"><span class="ba-tier">Remote Install</span>
           <ul class="ba-inc"><li>$750</li></ul></label>
-        <label class="ba-pack"><input type="radio" name="ba-pack" value="build" checked><span class="ba-tier">Custom setup</span>
+        <label class="ba-pack"><input type="radio" name="ba-pack" value="macmini" checked><span class="ba-tier">Mac mini Server Setup</span>
           <ul class="ba-inc"><li>Quoted after a quick call</li></ul></label>
       </fieldset>
 
@@ -406,38 +423,60 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
       <div><label for="q-biz">Business name</label><input id="q-biz" type="text" name="Business" autocomplete="organization" required></div>
       <div><label for="q-email">Email</label><input id="q-email" type="email" name="email" autocomplete="email" required></div>
       <div><label for="q-phone">Phone</label><input id="q-phone" type="tel" name="Phone" autocomplete="tel" required></div>
-      <div class="full"><label for="q-what">What does your business do? <span>(and where are you located?)</span></label><input id="q-what" type="text" name="What the business does" required></div>
+      <div><label for="q-type">What kind of business?</label>
+        <select id="q-type" name="Business type" data-other="q-type-other" required>
+          <option value="">Choose one</option><option>Beauty and wellness</option><option>Health practice</option><option>Home services</option><option>Food and catering</option><option>Retail or online shop</option><option>Creative (photo, design, events)</option><option>Professional services</option><option>Coaching or education</option><option>Nonprofit or church</option><option>Other</option>
+        </select>
+        <input id="q-type-other" type="text" name="Business type (other)" placeholder="What kind of business?" aria-label="What kind of business? (other)" hidden></div>
+      <div><label for="q-where">Where are you located?</label>
+        <select id="q-where" name="Location" required>
+          <option value="">Choose one</option><option>In the U.S.</option><option>Outside the U.S.</option>
+        </select></div>
+      <div><label for="q-english">Are you comfortable working in English?</label>
+        <select id="q-english" name="English OK" data-other="q-lang" data-other-value="I'd prefer another language" required>
+          <option value="">Choose one</option><option>Yes</option><option>I'd prefer another language</option>
+        </select>
+        <input id="q-lang" type="text" name="Preferred language" placeholder="Which language? (optional)" aria-label="Which language?" hidden></div>
       <div><label for="q-team">How many people on your team?</label>
         <select id="q-team" name="Team size">
-          <option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>16 or more</option>
+          <option value="">Choose one</option><option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>16 or more</option>
         </select></div>
       <div><label for="q-when">When would you like to start?</label>
         <select id="q-when" name="Start">
-          <option>As soon as possible</option><option>In the next month</option><option>In 2 to 3 months</option><option>Just exploring</option>
+          <option value="">Choose one</option><option>As soon as possible</option><option>In the next month</option><option>In 2 to 3 months</option><option>Just exploring</option>
         </select></div>
 
       <!-- Step 3 -->
-      <div class="full ba-step"><span class="ba-num">3</span><h3>Your devices</h3></div>
-      <fieldset class="full">
-        <legend>What computer do you use for work? <span>(pick all that apply)</span></legend>
+      <div class="full ba-step"><span class="ba-num">3</span><h3>Your work</h3></div>
+      <fieldset class="full" data-group="q-tasks-all" data-max="3">
+        <legend>Pick up to 3 tasks to hand off first</legend>
         <div class="checks">
-          <label><input type="checkbox" data-computer value="Mac laptop"> Mac laptop</label>
-          <label><input type="checkbox" data-computer value="Mac desktop (iMac)"> iMac</label>
-          <label><input type="checkbox" data-computer value="Mac mini"> Mac mini</label>
-          <label><input type="checkbox" data-computer value="Windows"> Windows</label>
-          <label><input type="checkbox" data-computer value="Tablet"> Tablet</label>
-          <label><input type="checkbox" data-computer value="No computer"> No computer</label>
+          <label><input type="checkbox" value="Email"> Email</label>
+          <label><input type="checkbox" value="Scheduling"> Scheduling</label>
+          <label><input type="checkbox" value="Client follow-ups"> Client follow-ups</label>
+          <label><input type="checkbox" value="Invoices and payments"> Invoices and payments</label>
+          <label><input type="checkbox" value="Social media"> Social media</label>
+          <label><input type="checkbox" value="Payroll prep"> Payroll prep</label>
+          <label><input type="checkbox" value="Bookkeeping"> Bookkeeping</label>
+          <label><input type="checkbox" value="Other" data-other-box="q-tasks-other"> Other</label>
         </div>
+        <input id="q-tasks-other" type="text" placeholder="What else? (optional)" aria-label="Other task (optional)" style="margin-top:10px" hidden>
+        <p class="fine" id="q-tasks-msg" aria-live="polite" style="margin-top:8px"></p>
       </fieldset>
-      <div><label for="q-make">Computer make</label>
-        <select id="q-make" name="Computer make" required>
-          <option value="">Choose one</option><option>Apple</option><option>Dell</option><option>HP</option><option>Lenovo</option><option>Microsoft Surface</option><option>Other</option><option>Not sure</option>
-        </select></div>
-      <div><label for="q-year">Computer year</label>
-        <select id="q-year" name="Computer year" required>
-          <option value="">Choose one</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019 or older</option><option>Not sure</option>
-        </select></div>
-      <div class="full"><label for="q-model">Computer model <span>(for example: MacBook Air M2, or Dell XPS 13)</span></label><input id="q-model" type="text" name="Computer model"></div>
+      <fieldset class="full" data-group="q-apps-all">
+        <legend>Which apps run your business? <span>(pick all that apply)</span></legend>
+        <div class="checks">
+          <label><input type="checkbox" value="Gmail"> Gmail</label>
+          <label><input type="checkbox" value="Outlook"> Outlook</label>
+          <label><input type="checkbox" value="Google Calendar"> Google Calendar</label>
+          <label><input type="checkbox" value="QuickBooks"> QuickBooks</label>
+          <label><input type="checkbox" value="Square"> Square</label>
+          <label><input type="checkbox" value="Booking app"> Booking app (Acuity, Calendly)</label>
+          <label><input type="checkbox" value="Instagram or Facebook"> Instagram or Facebook</label>
+          <label><input type="checkbox" value="Other" data-other-box="q-apps-other"> Other</label>
+        </div>
+        <input id="q-apps-other" type="text" placeholder="Type any other tools" aria-label="Other tools (optional)" style="margin-top:10px" hidden>
+      </fieldset>
       <div><label for="q-phone-type">What phone do you have?</label>
         <select id="q-phone-type" name="Phone type" required>
           <option value="">Choose one</option><option>iPhone</option><option>Android</option><option>Other</option>
@@ -448,23 +487,19 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
         </select></div>
       <div class="full"><label for="ba-talk">How do you want to talk to your agent?</label>
         <select id="ba-talk" name="How you'll talk to your agent">
-          <option>By text and out loud</option><option>By text only</option>
+          <option value="">Choose one</option><option>By text and out loud</option><option>By text only</option>
         </select></div>
 
       <!-- Step 4 -->
-      <div class="full ba-step"><span class="ba-num">4</span><h3>Your websites and tools</h3></div>
-      <div class="full"><label for="q-apps">List every website and tool you use for work <span>(one per line, so I can plan your connections)</span></label><textarea id="q-apps" name="Websites and tools" rows="5" placeholder="Gmail&#10;Google Calendar&#10;Square&#10;QuickBooks&#10;Instagram"></textarea></div>
-
-      <!-- Step 5 -->
-      <div class="full ba-step"><span class="ba-num">5</span><h3>Anything else?</h3></div>
-      <div class="full"><label for="q-notes">Please use this space to tell me anything that would help me set up your agent on installation day. <span>For example, walk me through what a day of work for your agent looks like.</span></label><textarea id="q-notes" name="Additional notes" rows="6"></textarea></div>
+      <div class="full ba-step"><span class="ba-num">4</span><h3>Anything else?</h3></div>
+      <div class="full"><label for="q-notes">Anything else I should know? <span>(optional)</span></label><textarea id="q-notes" name="Additional notes" rows="4"></textarea></div>
       <div><label for="q-contact">Best way to reach you</label>
         <select id="q-contact" name="Best way to reach">
-          <option>Call me</option><option>Text me</option><option>Email me</option>
+          <option value="">Choose one</option><option>Call me</option><option>Text me</option><option>Email me</option>
         </select></div>
-      <div class="full"><label for="q-heard">How did you first hear about me? <span>(optional)</span></label>
+      <div><label for="q-heard">How did you hear about me? <span>(optional)</span></label>
         <select id="q-heard" name="First heard about Shea from" data-other="q-heard-other">
-          <option value="">Choose one</option><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>Google search</option><option>Someone I know</option><option>A talk or event</option><option>Other</option>
+          <option value="">Choose one</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Google search</option><option>Workshop or event</option><option>Friend or referral</option><option>Other</option>
         </select>
         <input id="q-heard-other" type="text" name="First heard (other)" placeholder="Where did you hear about me?" aria-label="Where did you hear about me?" hidden></div>
 
@@ -489,12 +524,12 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
       <h2 id="faq-title" class="phq-display">Good to know.</h2>
     </div>
     <div class="phq-faq">
-      <details><summary>Should I get the guide or a setup?</summary><p>Start with the guide if you're comfortable following written steps on your Mac. It's $79 and you go at your own pace. A setup is for when you'd rather have me there with you.</p></details>
-      <details><summary>Do I need to be good with technology?</summary><p>No. If you can talk, you can run your assistant. Our first session is about getting you comfortable.</p></details>
+      <details><summary>Should I get the guide or a setup?</summary><p>Start with the guide if you're comfortable following written steps on your Mac. It's $79 and you go at your own pace. A setup is for when you'd rather I do it for you.</p></details>
+      <details><summary>Do I need to be good with technology?</summary><p>No. If you can talk, you can run your assistant. On our video call, I walk you through every step.</p></details>
       <details><summary>Will it send emails without asking me?</summary><p>No. It drafts, and you approve. Nothing goes out until you've read it and said yes.</p></details>
-      <details><summary>Is my information safe?</summary><p>Your assistant lives on your own computer, not on mine. It only connects to the apps you choose, and it asks you before it sends, deletes or buys anything. Your AI plan processes what you ask it, under their privacy rules.</p></details>
+      <details><summary>Is my information safe?</summary><p>Your assistant lives on your own Mac mini, not on mine. You create your own passwords, and I never keep them. It only connects to the apps you choose, and it asks you before it sends, deletes or buys anything. Your AI plan processes what you ask it, under their privacy rules.</p></details>
       <details><summary>Is there a monthly cost?</summary><p>Only your AI plan and any app upgrades your setup needs, paid to those companies. I list them in your quote.</p></details>
-      <details><summary>Where do you travel?</summary><p>Greater Boston and Massachusetts. If you're farther out, ask me on our call.</p></details>
+      <details><summary>What do I need to buy?</summary><p>A Mac mini from Best Buy, shipped to me, plus your own monitor, keyboard and mouse. The Mac mini and its receipt are yours.</p></details>
     </div>
   </div>
 </section>
@@ -506,7 +541,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
       <span class="phq-price">$79<small> one time</small></span>
       <a class="phq-btn" href="/setup-guide">See the setup guide</a>
     </div>
-    <p class="after">Rather have me there? <a class="phq-link" href="#quote">Request a setup</a></p>
+    <p class="after">Rather I set it up for you? <a class="phq-link" href="#quote">Request a setup</a></p>
     <p class="indie">Independent. Not sponsored by Anthropic.</p>
   </div>
 </section>
@@ -519,9 +554,33 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   </div>
 </footer>
 <script>
+/* Checkbox groups: one comma-joined value per question (one spreadsheet column), "Other" box shows only when ticked, optional max picks. */
+document.querySelectorAll(".qform fieldset[data-group]").forEach(function (fs) {
+  var max = +fs.dataset.max || 0, msg = fs.querySelector("[aria-live]");
+  fs.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (cb.type !== "checkbox") return;
+    if (max && cb.checked && fs.querySelectorAll("input[type=checkbox]:checked").length > max) {
+      cb.checked = false;
+      if (msg) msg.textContent = "Pick your top " + max + " for now. We can add more later.";
+      return;
+    }
+    if (msg) msg.textContent = "";
+    if (cb.dataset.otherBox) {
+      var box = document.getElementById(cb.dataset.otherBox);
+      box.hidden = !cb.checked;
+      if (box.hidden) box.value = ""; else box.focus();
+    }
+  });
+});
 document.querySelector(".qform").addEventListener("submit", function () {
-  var picked = Array.from(document.querySelectorAll("[data-computer]:checked")).map(function (c) { return c.value; });
-  document.getElementById("q-computer-all").value = picked.join(", ");
+  document.querySelectorAll(".qform fieldset[data-group]").forEach(function (fs) {
+    var picked = Array.from(fs.querySelectorAll("input[type=checkbox]:checked")).map(function (c) {
+      var box = c.dataset.otherBox && document.getElementById(c.dataset.otherBox);
+      return box && box.value.trim() ? "Other: " + box.value.trim() : c.value;
+    });
+    document.getElementById(fs.dataset.group).value = picked.join(", ");
+  });
 });
 </script>
 <script>
@@ -568,7 +627,7 @@ document.querySelector(".qform").addEventListener("submit", function () {
 <script>
 (function () {
   // The plan radios only fill the hidden Package fields; prices stay off the form (Shea, 11/8).
-  var LABEL = { remote: "Remote Install", build: "Custom setup" };
+  var LABEL = { remote: "Remote Install", macmini: "Mac mini Server Setup" };
   var form = document.querySelector(".ba");
   function update() {
     var p = form.querySelector('input[name="ba-pack"]:checked').value;
@@ -584,7 +643,7 @@ document.querySelector(".qform").addEventListener("submit", function () {
 document.querySelectorAll("select[data-other]").forEach(function (sel) {
   var box = document.getElementById(sel.dataset.other);
   sel.addEventListener("change", function () {
-    box.hidden = sel.value !== "Other";
+    box.hidden = sel.value !== (sel.dataset.otherValue || "Other");
     if (box.hidden) box.value = "";
   });
 });
